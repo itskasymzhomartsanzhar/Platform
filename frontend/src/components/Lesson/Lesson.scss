@@ -1,0 +1,584 @@
+.lesson-page {
+  &__header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--header-bg);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-bottom: 1px solid var(--card-border);
+    transition: all 0.3s ease;
+  }
+
+  &__header-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 20px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__back-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border-radius: 12px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--lesson-hover-bg);
+      transform: translateX(-4px);
+    }
+  }
+
+  &__back-icon {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+  }
+
+  &__theme-toggle {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--toggle-bg);
+    border: 1px solid var(--card-border);
+    color: var(--toggle-icon);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+
+    &:hover {
+      background: var(--toggle-hover);
+      transform: scale(1.05);
+    }
+  }
+
+  &__main {
+    position: relative;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 40px 32px;
+    z-index: 1;
+  }
+
+  &__video-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-radius: 24px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    border: 1px solid var(--card-border);
+    padding: 24px;
+    margin-bottom: 24px;
+    transition: all 0.3s ease;
+  }
+
+  &__video-wrapper {
+    position: relative;
+    padding-bottom: 56.25%;
+    background: #000;
+    border-radius: 16px;
+    overflow: hidden;
+    padding: 0;
+    margin-bottom: 20px;
+  }
+
+  &__header-card {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 16px;
+  }
+
+  &__info {
+    flex: 1;
+  }
+
+  &__title {
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+  }
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    color: var(--text-tertiary);
+  }
+
+  &__meta-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  &__meta-icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  &__content {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  &__card {
+    background: var(--card-bg);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-radius: 20px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--card-border);
+    padding: 24px;
+    margin-bottom: 24px;
+    transition: all 0.3s ease;
+  }
+
+  &__card-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    svg {
+      width: 20px;
+      height: 20px;
+      stroke: #3b82f6;
+    }
+  }
+
+  &__material {
+    color: var(--text-secondary);
+    line-height: 1.7;
+    font-size: 15px;
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  &__text {
+    margin-bottom: 12px;
+  }
+
+  &__material-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    background: var(--material-bg);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    color: var(--text-primary);
+
+    &:hover {
+      background: var(--toggle-hover);
+      transform: translateX(4px);
+    }
+
+    &:hover .lesson-page__material-download {
+      transform: translateY(2px);
+    }
+  }
+
+  &__material-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__material-icon {
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, #3b82f6, #4f46e5);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  &__material-name {
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  &__material-download {
+    color: #3b82f6;
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+  }
+
+  &__progress {
+    background: var(--card-bg);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-radius: 20px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--card-border);
+    padding: 24px;
+    margin-bottom: 24px;
+  }
+
+  &__progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+
+  &__progress-label {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    svg {
+      width: 20px;
+      height: 20px;
+      stroke: #3b82f6;
+    }
+  }
+
+  &__progress-percent {
+    font-size: 24px;
+    font-weight: bold;
+    color: #3b82f6;
+  }
+
+  &__progress-bar {
+    height: 10px;
+    background: var(--progress-bg);
+    border-radius: 9999px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+
+  &__progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #3b82f6, #4f46e5);
+    border-radius: 9999px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    transition: width 1s ease-out;
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.2);
+      animation: lesson-page-pulse 2s ease-in-out infinite;
+    }
+  }
+
+  &__progress-text {
+    font-size: 14px;
+    color: var(--text-tertiary);
+  }
+
+  &__nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  &__nav-button {
+    padding: 16px 24px;
+    border-radius: 16px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: none;
+    cursor: pointer;
+
+    &--prev {
+      background: var(--toggle-bg);
+      color: var(--text-primary);
+
+      &:hover {
+        background: var(--toggle-hover);
+        transform: translateX(-3px);
+      }
+    }
+
+    &--next {
+      background: linear-gradient(135deg, #3b82f6, #4f46e5);
+      color: white;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 20px 25px -5px rgba(59, 130, 246, 0.4);
+      }
+    }
+
+    &--hidden {
+      display: none;
+    }
+  }
+
+  &__icon {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+    stroke-width: 2;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+@keyframes lesson-page-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@media (max-width: 1024px) {
+  .lesson-page {
+    &__main {
+      padding: 32px 24px;
+    }
+
+    &__video-card {
+      padding: 20px;
+    }
+
+    &__title {
+      font-size: 26px;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .lesson-page {
+    &__header-container {
+      padding: 12px 16px;
+    }
+
+    &__back-button {
+      padding: 10px 16px;
+      font-size: 14px;
+
+      span {
+        display: none;
+      }
+    }
+
+    &__theme-toggle {
+      width: 40px;
+      height: 40px;
+    }
+
+    &__main {
+      padding: 24px 16px;
+    }
+
+    &__video-card,
+    &__card,
+    &__progress {
+      padding: 20px;
+      border-radius: 20px;
+    }
+
+    &__video-wrapper {
+      border-radius: 14px;
+    }
+
+    &__header-card {
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    &__title {
+      font-size: 24px;
+    }
+
+    &__meta {
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    &__meta-item {
+      gap: 4px;
+    }
+
+    &__meta-icon {
+      width: 18px;
+      height: 18px;
+    }
+
+    &__card-title {
+      font-size: 16px;
+    }
+
+    &__material {
+      font-size: 14px;
+    }
+
+    &__material-item {
+      padding: 12px 14px;
+    }
+
+    &__material-icon {
+      width: 32px;
+      height: 32px;
+    }
+
+    &__material-name {
+      font-size: 13px;
+    }
+
+    &__progress-label {
+      font-size: 16px;
+    }
+
+    &__progress-percent {
+      font-size: 20px;
+    }
+
+    &__progress-text {
+      font-size: 13px;
+    }
+
+    &__nav {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    &__nav-button {
+      padding: 14px 20px;
+      font-size: 14px;
+
+      &--prev:hover,
+      &--next:hover {
+        transform: translateY(-2px);
+      }
+    }
+  }
+}
+
+@media (max-width: 500px) {
+  .lesson-page {
+    &__header-container {
+      padding: 12px;
+    }
+
+    &__back-button {
+      padding: 8px 12px;
+    }
+
+    &__theme-toggle {
+      width: 36px;
+      height: 36px;
+    }
+
+    &__main {
+      padding: 20px 12px;
+    }
+
+    &__video-card,
+    &__card,
+    &__progress {
+      padding: 16px;
+      border-radius: 16px;
+    }
+
+    &__video-wrapper {
+      margin-bottom: 16px;
+      border-radius: 12px;
+    }
+
+    &__title {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    &__meta {
+      gap: 10px;
+      font-size: 12px;
+      flex-wrap: wrap;
+    }
+
+    &__meta-item {
+      gap: 4px;
+    }
+
+    &__meta-icon {
+      width: 16px;
+      height: 16px;
+    }
+
+    &__content {
+      gap: 16px;
+      grid-template-columns: 1fr;
+    }
+
+    &__card-title {
+      font-size: 15px;
+      margin-bottom: 14px;
+      gap: 8px;
+
+      svg {
+        width: 18px;
+        height: 18px;
+      }
+    }
+
+    &__material {
+      font-size: 13px;
+      line-height: 1.6;
+
+      h3 {
+        font-size: 16px;
+        margin-top: 16px;
+        margin-bottom: 8px;
+      }
+
+      p {
+        margin-bottom: 10px;
+      }
+    }
+
+    &__material-item {
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+
+    &__material-info {
+      gap: 10px;
+    }
+  }
+}

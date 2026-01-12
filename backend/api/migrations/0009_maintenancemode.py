@@ -1,0 +1,7 @@
+import django.db.models.deletion
+from django.conf import settings
+from django.db import migrations, models
+
+class Migration(migrations.Migration):
+    dependencies = [('api', '0008_lesson_video_code_eng_lesson_video_file_eng_and_more')]
+    operations = [migrations.CreateModel(name='MaintenanceMode', fields=[('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')), ('is_enabled', models.BooleanField(default=False, help_text='Включить технический перерыв на сайте', verbose_name='Режим технического обслуживания')), ('message_ru', models.TextField(default='На сайте ведутся технические работы. Скоро все заработает! Не волнуйтесь, все ваши данные сохранены и останутся на своих местах.', help_text='Текст сообщения для русскоязычных пользователей', verbose_name='Сообщение на русском')), ('message_en', models.TextField(default="The site is under maintenance. It will be back soon! Don't worry, all your data is safe and remains in place.", help_text='Text of the message for English-speaking users', verbose_name='Сообщение на английском')), ('updated_at', models.DateTimeField(auto_now=True, verbose_name='Обновлено')), ('updated_by', models.ForeignKey(blank=True, help_text='Пользователь, который последний раз изменил настройки', null=True, on_delete=django.db.models.deletion.SET_NULL, to=settings.AUTH_USER_MODEL, verbose_name='Обновил'))], options={'verbose_name': 'Режим обслуживания', 'verbose_name_plural': 'Режим обслуживания'})]

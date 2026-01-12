@@ -1,0 +1,5 @@
+from django.db import migrations, models
+
+class Migration(migrations.Migration):
+    dependencies = [('api', '0002_course_lesson_lessonmaterial')]
+    operations = [migrations.CreateModel(name='UserCourse', fields=[('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')), ('title', models.CharField(blank=True, max_length=250, verbose_name='Название')), ('description', models.TextField(blank=True, null=True, verbose_name='Описание')), ('photo', models.ImageField(null=True, upload_to='course/', verbose_name='Фото')), ('speaker', models.CharField(blank=True, max_length=300, verbose_name='Спикер')), ('lessons', models.IntegerField(blank=True, null=True, verbose_name='Количество уроков')), ('time_length', models.IntegerField(blank=True, null=True, verbose_name='Количество часов')), ('price', models.BigIntegerField(default=0, verbose_name='Цена в рублях')), ('created_at', models.DateTimeField(auto_now_add=True))]), migrations.RemoveField(model_name='user', name='username')]

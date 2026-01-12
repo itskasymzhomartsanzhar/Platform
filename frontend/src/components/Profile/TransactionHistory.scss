@@ -1,0 +1,343 @@
+/* История транзакций */
+.transaction-history {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 24px;
+  padding: 32px;
+  margin-bottom: 32px;
+}
+
+.transaction-history h2 {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0 0 24px 0;
+  color: var(--text-primary);
+}
+
+/* Состояния загрузки */
+.transaction-loading,
+.transaction-error,
+.transaction-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.transaction-loading .spinner {
+  animation: spin 1s linear infinite;
+  margin-bottom: 16px;
+  color: #3b82f6;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.transaction-loading p,
+.transaction-error p {
+  font-size: 16px;
+  color: var(--text-tertiary);
+  margin: 0;
+}
+
+.transaction-error {
+  color: #ef4444;
+}
+
+.retry-button {
+  margin-top: 20px;
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #3b82f6, #4f46e5);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.retry-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4);
+}
+
+/* Пустое состояние */
+.transaction-empty {
+  color: var(--text-tertiary);
+}
+
+.empty-icon {
+  margin-bottom: 20px;
+  opacity: 0.3;
+}
+
+.transaction-empty p {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 8px 0;
+  color: var(--text-primary);
+}
+
+.transaction-empty span {
+  font-size: 14px;
+}
+
+/* Список транзакций */
+.transaction-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Элемент транзакции */
+.transaction-item {
+  background: var(--stat-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 20px;
+  transition: all 0.3s ease;
+}
+
+.transaction-item:hover {
+  background: var(--toggle-bg);
+  transform: translateX(4px);
+}
+
+.transaction-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 16px;
+}
+
+/* Иконка статуса */
+.transaction-status-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: var(--toggle-bg);
+}
+
+.status-icon.success {
+  color: #22c55e;
+}
+
+.status-icon.failed {
+  color: #ef4444;
+}
+
+.status-icon.pending {
+  color: #f59e0b;
+}
+
+/* Информация о курсе */
+.transaction-info {
+  display: flex;
+  flex: 1;
+  gap: 16px;
+  min-width: 0;
+}
+
+.transaction-course-image {
+  width: 80px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.transaction-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.transaction-details h3 {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0 0 6px 0;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.transaction-method {
+  font-size: 14px;
+  color: var(--text-tertiary);
+  margin: 0 0 4px 0;
+}
+
+.transaction-date {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-tertiary);
+  margin: 0;
+}
+
+/* Сумма и статус */
+.transaction-summary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.transaction-amount {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.transaction-status {
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.transaction-status.success {
+  background: rgba(34, 197, 94, 0.1);
+  color: #22c55e;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.transaction-status.failed {
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.transaction-status.pending {
+  background: rgba(245, 158, 11, 0.1);
+  color: #f59e0b;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+/* Информация о завершении */
+.transaction-completed {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--card-border);
+  font-size: 13px;
+  color: var(--text-tertiary);
+}
+
+.transaction-completed svg {
+  color: #22c55e;
+}
+
+/* Адаптивность */
+@media (max-width: 1024px) {
+  .transaction-history {
+    padding: 24px;
+  }
+
+  .transaction-history h2 {
+    font-size: 24px;
+  }
+
+  .transaction-main {
+    flex-wrap: wrap;
+  }
+
+  .transaction-summary {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .transaction-history {
+    padding: 20px;
+    border-radius: 20px;
+  }
+
+  .transaction-history h2 {
+    font-size: 22px;
+    margin-bottom: 20px;
+  }
+
+  .transaction-item {
+    padding: 16px;
+  }
+
+  .transaction-main {
+    gap: 12px;
+  }
+
+  .transaction-status-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .transaction-course-image {
+    width: 70px;
+    height: 55px;
+  }
+
+  .transaction-details h3 {
+    font-size: 16px;
+  }
+
+  .transaction-amount {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 500px) {
+  .transaction-history {
+    padding: 16px;
+    margin-bottom: 20px;
+  }
+
+  .transaction-history h2 {
+    font-size: 20px;
+  }
+
+  .transaction-item {
+    padding: 14px;
+  }
+
+  .transaction-info {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .transaction-course-image {
+    width: 100%;
+    height: 120px;
+  }
+
+  .transaction-status-icon {
+    display: none;
+  }
+
+  .transaction-summary {
+    padding-top: 12px;
+    border-top: 1px solid var(--card-border);
+  }
+}
